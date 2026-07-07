@@ -1,0 +1,6 @@
+{
+  "name": "Hager Nagy - Architect & Portfolio",
+  "description": "Portfolio of Hager Nagy, an architect, interior designer, and AI rendering specialist teaching 3DS Max, Corona Render, and AI workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
