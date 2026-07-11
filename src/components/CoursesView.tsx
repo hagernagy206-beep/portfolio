@@ -1,6 +1,70 @@
 import React, { useState } from "react";
 import { COURSES, FAQS } from "../data";
-import { BookOpen, GraduationCap, DollarSign, CalendarCheck, HelpCircle, ChevronDown, CheckCircle } from "lucide-react";
+import { BookOpen, GraduationCap, DollarSign, CalendarCheck, HelpCircle, ChevronDown, CheckCircle, Award, Eye, X } from "lucide-react";
+
+interface StudentWork {
+  id: string;
+  title: string;
+  studentName: string;
+  courseId: string;
+  courseTitle: string;
+  software: string;
+  image: string;
+  description: string;
+}
+
+const STUDENT_WORKS: StudentWork[] = [
+  {
+    id: "st-1",
+    title: "The Concrete Oasis Villa",
+    studentName: "Eng. Sarah Ahmed",
+    courseId: "corona-mastery",
+    courseTitle: "3DS Max + Corona Mastery",
+    software: "3DS Max / Corona Renderer / Photoshop CC",
+    image: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&q=80&w=1200",
+    description: "Exploring brutalist weights integrated with direct physical sunlight and custom light channels."
+  },
+  {
+    id: "st-2",
+    title: "Minimal Travertine Living",
+    studentName: "Eng. Karim Sherif",
+    courseId: "corona-mastery",
+    courseTitle: "3DS Max + Corona Mastery",
+    software: "3DS Max / Corona Renderer / Forest Pack",
+    image: "https://images.unsplash.com/photo-1618219908412-a29a1bb7b86e?auto=format&fit=crop&q=80&w=1200",
+    description: "An exhaustive photorealistic study of stone textures, soft ambient daylight bouncing, and custom fabrics."
+  },
+  {
+    id: "st-3",
+    title: "Contemporary Concrete Museum",
+    studentName: "Eng. Nour El-Din",
+    courseId: "corona-mastery",
+    courseTitle: "3DS Max + Corona Mastery",
+    software: "3DS Max / Corona Renderer / Quixel Megascans",
+    image: "https://images.unsplash.com/photo-1508962914676-134849a727f0?auto=format&fit=crop&q=80&w=1200",
+    description: "Deep volumetric lighting study and shadow patterns falling on fair-faced concrete blocks."
+  },
+  {
+    id: "st-4",
+    title: "The Desert Mirror Pavilion",
+    studentName: "Eng. Yasmin Ali",
+    courseId: "corona-mastery",
+    courseTitle: "3DS Max + Corona Mastery",
+    software: "3DS Max / Corona Renderer / Photoshop CC",
+    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=1200",
+    description: "A photorealistic rendering of highly reflective glass facades reflecting white sand dunes."
+  },
+  {
+    id: "st-5",
+    title: "Parametric Living Facade",
+    studentName: "Eng. Ahmed Abdelrahman",
+    courseId: "corona-mastery",
+    courseTitle: "3DS Max + Corona Mastery",
+    software: "Rhino / 3DS Max / Corona Renderer",
+    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1200",
+    description: "Algorithmic screen facade panelization mapped into 3DS Max and rendered under realistic golden hour lighting."
+  }
+];
 
 export default function CoursesView() {
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
@@ -12,6 +76,8 @@ export default function CoursesView() {
     aim: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [activeStudentFilter, setActiveStudentFilter] = useState<string>("all");
+  const [lightboxWork, setLightboxWork] = useState<StudentWork | null>(null);
 
   const handleEnrollSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,11 +101,11 @@ export default function CoursesView() {
       </div>
 
       {/* Courses Catalog Layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-24" id="courses-catalog-grid">
+      <div className="flex justify-center mb-24" id="courses-catalog-grid">
         {COURSES.map((course) => (
           <div
             key={course.id}
-            className="border border-[#161616] bg-[#0d0d0d] p-8 flex flex-col justify-between relative group hover:border-[#c8a96e]/30 transition-all duration-300"
+            className="border border-[#161616] bg-[#0d0d0d] p-8 flex flex-col justify-between relative group hover:border-[#c8a96e]/30 transition-all duration-300 max-w-2xl w-full"
             id={`course-box-${course.id}`}
           >
             {/* Top Info */}
@@ -86,6 +152,144 @@ export default function CoursesView() {
           </div>
         ))}
       </div>
+
+      {/* 2.5 STUDENT WORKS GALLERY SECTION */}
+      <section className="border-t border-[#1a1a1a] pt-20 pb-24 mb-24" id="student-gallery-section">
+        <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-6 mb-12" id="student-gallery-header">
+          <div>
+            <span className="text-[#c8a96e] text-[10px] font-mono uppercase tracking-[0.2em] mb-3 inline-block flex items-center gap-2">
+              <Award size={12} /> Elite Student Submissions
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl text-[#e8e4dc] font-normal">
+              Student Work Showcase
+            </h2>
+          </div>
+        </div>
+
+        {/* Gallery Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="student-works-grid">
+          {STUDENT_WORKS.map((work) => (
+            <div
+              key={work.id}
+              onClick={() => setLightboxWork(work)}
+              className="group border border-[#161616] bg-[#0d0d0d] overflow-hidden relative cursor-pointer hover:border-[#c8a96e]/40 transition-all duration-300 flex flex-col justify-between"
+              id={`student-card-${work.id}`}
+            >
+              {/* Image with scaling and hover overlays */}
+              <div className="relative aspect-[3/2] overflow-hidden bg-[#070707]">
+                <img
+                  src={work.image}
+                  alt={work.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                {/* Visual architectural blueprint lines element */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-transparent to-transparent opacity-90" />
+                
+                {/* Absolute overlay elements */}
+                <div className="absolute top-3 right-3 bg-[#0a0a0a]/80 backdrop-blur-md border border-[#c8a96e]/20 px-2.5 py-1 text-[9px] font-mono text-[#c8a96e] uppercase tracking-wider">
+                  {work.courseTitle}
+                </div>
+
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                  <div className="text-left">
+                    <span className="text-[10px] font-mono text-[#888] block mb-1">STUDENT DESIGN</span>
+                    <span className="text-xs font-sans font-medium text-white tracking-wide">{work.studentName}</span>
+                  </div>
+                  <div className="p-2 rounded-none bg-[#c8a96e]/90 text-[#0a0a0a] opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <Eye size={14} />
+                  </div>
+                </div>
+              </div>
+
+              {/* Info panel */}
+              <div className="p-5 flex-grow flex flex-col justify-between">
+                <div>
+                  <h3 className="font-sans text-base text-[#e8e4dc] font-medium group-hover:text-[#c8a96e] transition-colors text-left mb-1">
+                    {work.title}
+                  </h3>
+                  <p className="text-[12px] text-[#777] font-light leading-relaxed text-left line-clamp-3">
+                    {work.description}
+                  </p>
+                </div>
+
+                <div className="border-t border-[#151515] pt-4 mt-4 flex items-center justify-between text-[10px] font-mono text-[#555]">
+                  <span className="bg-[#070707] px-2 py-0.5 border border-[#1a1a1a]">{work.software}</span>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Lightbox / Modal view */}
+        {lightboxWork && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#050505]/95 backdrop-blur-md animate-fadeIn"
+            id="student-lightbox"
+            onClick={() => setLightboxWork(null)}
+          >
+            <div
+              className="bg-[#0c0c0c] border border-[#222] max-w-4xl w-full relative overflow-hidden flex flex-col lg:flex-row"
+              id="student-lightbox-content"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setLightboxWork(null)}
+                className="absolute top-4 right-4 p-2.5 bg-[#0a0a0a]/80 border border-[#222] text-[#888] hover:text-white hover:border-[#c8a96e]/30 transition-all cursor-pointer z-10"
+                id="lightbox-close-btn"
+              >
+                <X size={16} />
+              </button>
+
+              {/* Left Side: Image */}
+              <div className="lg:w-3/5 aspect-[3/2] lg:aspect-auto lg:h-[500px] bg-[#070707] relative">
+                <img
+                  src={lightboxWork.image}
+                  alt={lightboxWork.title}
+                  referrerPolicy="no-referrer"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Right Side: Details panel */}
+              <div className="lg:w-2/5 p-8 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-[#1a1a1a]">
+                <div>
+                  <div className="flex items-center gap-2 mb-6">
+                    <span className="px-2.5 py-1 border border-[#c8a96e]/20 text-[#c8a96e] text-[9px] font-mono uppercase tracking-wider">
+                      {lightboxWork.courseTitle}
+                    </span>
+                  </div>
+
+                  <div className="mb-6">
+                    <h3 className="font-sans text-2xl text-[#e8e4dc] font-medium text-left mb-2">
+                      {lightboxWork.title}
+                    </h3>
+                  </div>
+
+                  <div className="space-y-4 mb-6">
+                    <div>
+                      <span className="text-[10px] font-mono text-[#555] block mb-1">Student Name</span>
+                      <span className="text-sm font-sans text-[#e8e4dc] font-medium">{lightboxWork.studentName}</span>
+                    </div>
+                    <div>
+                      <span className="text-[10px] font-mono text-[#555] block mb-1">About Project</span>
+                      <p className="text-xs text-[#888] font-light leading-relaxed">{lightboxWork.description}</p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="border-t border-[#1a1a1a] pt-6 mt-6">
+                  <div className="flex flex-col gap-1.5">
+                    <span className="text-[9px] font-mono text-[#555] uppercase tracking-wider">Software Stack</span>
+                    <span className="text-[11px] font-mono text-[#c8a96e]">{lightboxWork.software}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* Academy Application Form */}
       <section className="grid grid-cols-1 lg:grid-cols-2 gap-12 py-16 border-t border-b border-[#1a1a1a] mb-24 scroll-mt-24" id="enroll-section">

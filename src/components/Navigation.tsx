@@ -5,18 +5,13 @@ import { Menu, X, Sparkles } from "lucide-react";
 interface NavigationProps {
   activeTab: ActiveTab;
   setActiveTab: (tab: ActiveTab) => void;
+  navTabs: { id: ActiveTab; label: string; highlight?: boolean }[];
 }
 
-export default function Navigation({ activeTab, setActiveTab }: NavigationProps) {
+export default function Navigation({ activeTab, setActiveTab, navTabs }: NavigationProps) {
   const [isOpen, setIsOpen] = useState(false);
 
-  const links: { id: ActiveTab; label: string; highlight?: boolean }[] = [
-    { id: "home", label: "Home" },
-    { id: "architecture", label: "Architecture" },
-    { id: "interior", label: "Interior" },
-    { id: "courses", label: "Academy" },
-    { id: "ai-studio", label: "AI Studio ✦", highlight: true }
-  ];
+  const links = navTabs;
 
   const handleNavClick = (tab: ActiveTab) => {
     setActiveTab(tab);

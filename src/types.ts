@@ -1,4 +1,4 @@
-export type ActiveTab = "home" | "architecture" | "interior" | "courses" | "ai-studio";
+export type ActiveTab = string;
 
 export interface Project {
   id: string;

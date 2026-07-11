@@ -125,36 +125,6 @@ export const COURSES: Course[] = [
       "Direct 1-on-1 portfolio review feedback sessions from Hager Nagy",
       "Lifelong admission to premium Architect Student Telegram Circles"
     ]
-  },
-  {
-    id: "ai-spatial",
-    title: "AI-Powered Generative Spatial Workflows",
-    tagline: "Fusing Midjourney, Stable Diffusion, and ControlNet into architectural pipelines",
-    duration: "4-Week Blueprint",
-    price: "$149",
-    level: "Intermediate",
-    description: "The visual design landscape is changing aggressively. Learn how to securely integrate cutting-edge AI tools (Midjourney, Stable Diffusion, ControlNet, and Krea AI) to concept and render detailed environments. Save hundreds of modeling hours during client pitching by sketching and outputting photo-real compositions in minutes.",
-    highlights: [
-      "Author premium architectural prompt architectures that translate logic",
-      "Integrate ControlNet to preserve precise 3D raw wireframes & volumes",
-      "Scale low-resolution drafts into spectacular high-definition presentations",
-      "Develop rapid materials and background environments on-the-fly"
-    ]
-  },
-  {
-    id: "parametric-concepts",
-    title: "Parametric & Algorithmic Concept Design",
-    tagline: "Harnessing computing systems for avant-garde geometric facades",
-    duration: "3-Week Workshop",
-    price: "$99",
-    level: "Advanced",
-    description: "Step into structural computation. This course guides you through parametric spatial models, procedural facade generation, panelization algorithms, and generative computational geometries. Develop highly complex modern volumes that stand out in international design competitions.",
-    highlights: [
-      "Translate geometric algorithms into physical parametric profiles",
-      "Master panelization and kinetic facade structures",
-      "Prepare complex geometry models optimized for 3DS Max & Corona",
-      "Comprehensive script library ready for direct design integrations"
-    ]
   }
 ];
 
@@ -170,9 +140,5 @@ export const FAQS = [
   {
     question: "Do I get lifetime access to the courses?",
     answer: "Absolutely. Once enrolled, you receive permanent lifetime access to all core lectures, downloadable 3D render files, custom material presets, post-processing Photoshop PSDs, and all future curriculum updates."
-  },
-  {
-    question: "How do AI workflows fit into classical 3D pipelines?",
-    answer: "Rather than replacing 3D modeling, we teach AI tools as powerful accelerators. For instance, you will learn to use a simple 3DS Max massing model (basic cubes) as a ControlNet depth map, letting AI instantly explore 50 photorealistic cladding ideas. This optimizes client ideation times by 10x!"
   }
 ];
